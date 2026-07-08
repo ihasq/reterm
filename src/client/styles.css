@@ -1,0 +1,224 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #0d1117;
+  color: #dbe7ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 38px minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(180deg, rgba(28, 36, 45, 0.95), rgba(13, 17, 23, 0.98) 84px),
+    #0d1117;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-bottom: 1px solid #26313d;
+  background: #121820;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #f2f7fa;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.brand svg {
+  color: #6ee7b7;
+  flex: 0 0 auto;
+}
+
+.topbar-actions,
+.dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  padding: 6px;
+}
+
+.workspace .dv-view,
+.workspace .dv-render-overlay,
+.workspace .dv-react-part {
+  min-width: 0;
+  min-height: 0;
+}
+
+.workspace .dv-groupview {
+  background: #0b0f14;
+}
+
+.workspace .dv-tabs-and-actions-container {
+  min-height: 30px;
+}
+
+.workspace .dv-tab {
+  font-size: 12px;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #c7d2de;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: #344657;
+  background: #1a2530;
+  color: #ffffff;
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.icon-button:disabled {
+  color: #5e6c7a;
+  cursor: default;
+}
+
+.watermark {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.watermark .icon-button {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  border-color: #2c3b4a;
+  background: #131c25;
+}
+
+.terminal-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #0b0f14;
+}
+
+.terminal-instance.wterm {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  padding: 8px;
+  border-radius: 0;
+  box-shadow: none;
+  --term-bg: #0b0f14;
+  --term-fg: #d6dde5;
+  --term-cursor: #facc15;
+  --term-font-size: 13px;
+}
+
+.terminal-instance.wterm.has-scrollback {
+  overflow-y: auto;
+}
+
+.terminal-status {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  display: grid;
+  place-items: center;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(11, 15, 20, 0.8);
+}
+
+.terminal-panel[data-state="connected"] .status-dot {
+  background: #34d399;
+}
+
+.terminal-panel[data-state="closed"] .status-dot {
+  background: #94a3b8;
+}
+
+.terminal-panel[data-state="error"] .status-dot {
+  background: #fb7185;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    grid-template-rows: 36px minmax(0, 1fr);
+  }
+
+  .topbar {
+    height: 36px;
+    padding: 0 8px;
+  }
+
+  .workspace {
+    padding: 4px;
+  }
+
+  .dock-actions {
+    gap: 2px;
+  }
+
+  .icon-button {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+}
